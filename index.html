@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ひろしま まなびラボ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="./index.html">ひろしま まなびラボ</a>
+      <a class="nav-link" href="#events">イベント</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">つくって学ぶ、広島の放課後。</h1>
+        <p>工作、デザイン、プログラミングを体験できる地域の学び場です。</p>
+        <a class="hero-link" href="#events">イベントを見る</a>
+      </div>
+      <aside class="hours" aria-label="開館案内">
+        <strong>開館時間</strong>
+        <p>火〜土曜日 13:00〜19:00</p>
+        <p>日曜・月曜は休館です。</p>
+      </aside>
+    </section>
+
+    <!-- 見出しの ID と aria-labelledby を対応させる。 -->
+    <section class="content-section" id="events" aria-labelledby="events-title">
+      <h2 class="section-heading" id="events-title">イベント</h2>
+      <div class="card-grid">
+        <!-- カテゴリー、日付、タイトル、説明を同じ順序で並べる。 -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="tag">工作</span>
+            <time datetime="2027-01-16">1月16日</time>
+          </div>
+          <h3>紙のランプをつくろう</h3>
+          <p>紙を折って、光の広がり方を観察します。</p>
+        </article>
+        <article class="card">
+          <div class="card-meta">
+            <span class="tag">デザイン</span>
+            <time datetime="2027-01-23">1月23日</time>
+          </div>
+          <h3>自分のポスターをデザイン</h3>
+          <p>文字と色を組み合わせて、見やすいポスターを作ります。</p>
+        </article>
+        <article class="card">
+          <div class="card-meta">
+            <span class="tag">プログラミング</span>
+            <time datetime="2027-01-30">1月30日</time>
+          </div>
+          <h3>はじめての HTML と CSS</h3>
+          <p>見出しやリンクを使って、自己紹介ページを作ります。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">ひろしま まなびラボ</div>
+  </footer>
+</body>
+</html>

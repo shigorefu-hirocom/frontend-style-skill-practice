@@ -1,0 +1,139 @@
+/* サイト共通の色、角丸、余白はここで管理する。 */
+:root {
+  color-scheme: light;
+  --paper: #f7f5ee;
+  --surface: #fffefa;
+  --ink: #142b24;
+  --muted: #4d6258;
+  --brand: #154d3b;
+  --brand-dark: #0e3a2c;
+  --mint: #e4f1e4;
+  --lime: #dce98d;
+  --border: #dce3d7;
+  --radius: 1.125rem;
+  --gap: 1rem;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Hiragino Sans", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  line-height: 1.65;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: var(--brand); }
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.container {
+  width: min(65rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap);
+  padding-block: 0.9rem;
+}
+.site-name { color: var(--ink); font-weight: 800; text-decoration: none; }
+.nav-link { font-size: 0.9rem; font-weight: 700; text-underline-offset: 0.2em; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.54fr);
+  align-items: center;
+  gap: clamp(1.25rem, 5vw, 3.5rem);
+  padding: clamp(1.5rem, 5vw, 3.25rem);
+  margin-top: clamp(1.25rem, 3.5vw, 2.75rem);
+  border-radius: var(--radius);
+  background: var(--brand-dark);
+  color: var(--surface);
+}
+.hero h1 {
+  font-size: clamp(1.9rem, 5vw, 3.25rem);
+  line-height: 1.23;
+}
+.hero p { margin-top: 0.85rem; }
+.hero-link {
+  display: inline-block;
+  margin-top: 1.35rem;
+  padding: 0.55rem 1rem;
+  border-radius: 100vw;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+.hero-link:focus-visible { outline-color: var(--surface); }
+.hours {
+  padding: 1.2rem;
+  border-radius: var(--radius);
+  background: var(--mint);
+  color: var(--ink);
+}
+.hours strong { display: block; margin-bottom: 0.25rem; color: var(--brand); }
+.hours p { margin: 0; font-size: 0.9rem; }
+
+/* この見出しとカードの組み合わせは、別のセクションでも使える。 */
+.content-section { margin-block: clamp(2rem, 5vw, 3.6rem); }
+.section-heading {
+  margin-bottom: 1rem;
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  line-height: 1.35;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 0.2rem 0.55rem #142b2409;
+}
+.card h3 { font-size: 1.075rem; line-height: 1.45; }
+.card p { color: var(--muted); font-size: 0.9rem; }
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.tag {
+  padding: 0.16rem 0.58rem;
+  border-radius: 100vw;
+  color: var(--brand);
+  background: var(--mint);
+  font-weight: 750;
+}
+
+.site-footer {
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* 画面幅に応じて、すべてのカード一覧の列数を切り替える。 */
+@media (max-width: 50rem) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 35rem) {
+  .hero, .card-grid { grid-template-columns: 1fr; }
+  .header-inner { flex-wrap: wrap; }
+}
